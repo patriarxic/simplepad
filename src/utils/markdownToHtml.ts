@@ -37,7 +37,7 @@ marked.use({
       return `<ul>${body}</ul>`;
     },
     listitem(item: Tokens.ListItem) {
-      let body = this.parser.parse(item.tokens, !!item.loose).trim();
+      let body = this.parser.parse(item.tokens).trim();
       if (!body) {
         body = "<p></p>";
       } else if (!/^<(p|ul|ol|pre|blockquote|h[1-6])\b/i.test(body)) {
